@@ -36,17 +36,10 @@ const SkillsMapping = () => {
   });
 
   const getSkillLevelColor = (level: number) => {
-    if (level >= 80) return "bg-success";
-    if (level >= 60) return "bg-primary";
-    if (level >= 40) return "bg-warning";
-    return "bg-muted";
-  };
-
-  const getSkillLevelProgressColor = (level: number) => {
-    if (level >= 80) return "[&>div]:bg-success";
-    if (level >= 60) return "[&>div]:bg-primary";
-    if (level >= 40) return "[&>div]:bg-warning";
-    return "[&>div]:bg-muted";
+    if (level >= 80) return "skill-expert";
+    if (level >= 60) return "skill-advanced";
+    if (level >= 40) return "skill-intermediate";
+    return "skill-beginner";
   };
 
   const getSkillLevelText = (level: number) => {
@@ -82,7 +75,7 @@ const SkillsMapping = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium">{skill.level}%</span>
                     <Badge 
-                      className={`text-xs ${getSkillLevelColor(skill.level)} text-white`}
+                      className={`text-xs bg-${getSkillLevelColor(skill.level)} text-white`}
                     >
                       {getSkillLevelText(skill.level)}
                     </Badge>
@@ -90,7 +83,7 @@ const SkillsMapping = () => {
                 </div>
                 <Progress 
                   value={skill.level} 
-                  className={`h-2 ${getSkillLevelProgressColor(skill.level)}`}
+                  className={`h-2 [&>div]:bg-${getSkillLevelColor(skill.level)}`}
                 />
               </div>
             ))}

@@ -8,7 +8,7 @@ import {
   BarChart3,
   GraduationCap,
   Briefcase,
-  Settings as SettingsIcon,
+  Settings,
   Menu
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,6 @@ import ProfileSetup from "./ProfileSetup";
 import SkillsMapping from "./SkillsMapping";
 import CareerRecommendations from "./CareerRecommendations";
 import LearningRoadmap from "./LearningRoadmap";
-import Settings from "./Settings";
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -32,7 +31,6 @@ const Dashboard = () => {
     { id: "careers", label: "Career Paths", icon: TrendingUp },
     { id: "roadmap", label: "Learning Roadmap", icon: BookOpen },
     { id: "achievements", label: "Achievements", icon: Award },
-    { id: "settings", label: "Settings", icon: SettingsIcon },
   ];
 
   const renderContent = () => {
@@ -45,8 +43,6 @@ const Dashboard = () => {
         return <CareerRecommendations />;
       case "roadmap":
         return <LearningRoadmap />;
-      case "settings":
-        return <Settings />;
       default:
         return <DashboardHome />;
     }
@@ -72,12 +68,8 @@ const Dashboard = () => {
             <h1 className="text-xl font-semibold">Career Advisor</h1>
           </div>
           <div className="ml-auto">
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={() => setActiveTab("settings")}
-            >
-              <SettingsIcon className="h-4 w-4 mr-2" />
+            <Button variant="outline" size="sm">
+              <Settings className="h-4 w-4 mr-2" />
               Settings
             </Button>
           </div>
