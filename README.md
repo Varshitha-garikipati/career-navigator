@@ -1,73 +1,121 @@
-# Welcome to your Lovable project
+🎯 Career Navigator AI
 
-## Project info
+Career Navigator AI is a Personalized Career & Skills Advisor prototype that empowers students to map their current skills, identify knowledge gaps, explore suitable career paths, and prepare themselves for the fast-evolving job market.
 
-**URL**: https://lovable.dev/projects/3ddb2011-5039-4525-a111-1a7aad52edef
+This project acts as a virtual career mentor, combining AI-powered recommendations, skill analysis, and roadmaps to help students and fresh graduates become industry-ready.
 
-## How can I edit this code?
+🚀 Features
+📝 Student Profile Input
 
-There are several ways of editing your application.
+Collects Education, Skills, Certifications, Projects, and Career Goals.
 
-**Use Lovable**
+User-friendly multi-step form with progress bar.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3ddb2011-5039-4525-a111-1a7aad52edef) and start prompting.
+Stores all details securely in the backend database.
 
-Changes made via Lovable will be committed automatically to this repo.
+📊 Skill Mapping & Gap Analysis
 
-**Use your preferred IDE**
+Categorizes skills into:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Technical Skills (Programming, Tools, Frameworks)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Soft Skills (Communication, Leadership, Problem-Solving)
 
-Follow these steps:
+Domain-Specific Skills (AI, Data Science, Cybersecurity, etc.)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Visualizes skill proficiency using progress bars.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Performs gap analysis against industry requirements for trending jobs.
 
-# Step 3: Install the necessary dependencies.
-npm i
+💼 Career Path Recommendation
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+Suggests 2–3 career paths best aligned with the student’s profile.
+
+Each recommendation includes:
+
+Justification (Why this fits you)
+
+Required Certifications
+
+Salary Range (₹ and $)
+
+5-year demand outlook (graph or chart)
+
+🗺️ Learning Roadmap
+
+Generates a personalized learning timeline.
+
+Covers:
+
+Online courses (Coursera, Udemy, NPTEL, etc.)
+
+Recommended projects & internships
+
+Step-by-step certification paths
+
+Displayed in interactive card-based timeline view.
+
+🧑‍💻 Job Readiness Support
+
+Provides resume optimization suggestions.
+
+Generates interview Q&A for chosen career paths.
+
+Suggests portfolio project ideas to strengthen employability.
+
+🔮 Future-Proofing Module
+
+Recommends future skills (next 5–10 years) based on industry trends.
+
+Includes AI Ethics, Quantum Computing, AR/VR, Cloud Automation, Green Tech.
+
+Displayed in a tag cloud with icons.
+
+🛠️ Tech Stack
+🎨 Frontend
+
+React.js
+
+TailwindCSS (modern, responsive UI design)
+
+⚙️ Backend
+
+Node.js
+
+Express.js
+
+MongoDB (NoSQL database for storing profiles & skills)
+
+📊 Visualization & Charts
+
+Recharts / Chart.js (for demand outlook, salary graphs, and skill progress bars)
+
+🤖 AI Integration
+
+OpenAI API (for skill analysis, career insights, interview questions, etc.)
+
+📦 Installation
+1️⃣ Clone the Repository
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+
+2️⃣ Install Dependencies
+npm install
+
+3️⃣ Start the Development Server
 npm run dev
-```
 
-**Edit a file directly in GitHub**
+4️⃣ Open in Browser
+http://localhost:5173
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+🌟 Why Career Navigator AI?
 
-**Use GitHub Codespaces**
+🎯 Student-Centered – Tailored for students entering the job market.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+⚡ AI-Powered – Smarter insights & career suggestions.
 
-## What technologies are used for this project?
+📈 Industry-Relevant – Matches skills with real-world job demand.
 
-This project is built with:
+🌍 Future-Ready – Guides students towards emerging tech careers.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/3ddb2011-5039-4525-a111-1a7aad52edef) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+✨ With Career Navigator AI, every student can move from confusion → clarity → career success! 🚀
