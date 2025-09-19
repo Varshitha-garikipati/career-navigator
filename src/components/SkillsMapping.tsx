@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Target, Code, Users, Briefcase, Plus, Star } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const SkillsMapping = () => {
   const [skills] = useState({
@@ -33,11 +35,66 @@ const SkillsMapping = () => {
     ]
   });
 
+  const getSkillLevelColor = (level: number) => {
+    if (level >= 80) return "skill-expert";
+    if (level >= 60) return "skill-advanced";
+    if (level >= 40) return "skill-intermediate";
+    return "skill-beginner";
+  };
+
   const getSkillLevelText = (level: number) => {
     if (level >= 80) return "Expert";
     if (level >= 60) return "Advanced";
     if (level >= 40) return "Intermediate";
     return "Beginner";
+  };
+
+  const renderSkillCategory = (categorySkills: any[], icon: any, title: string, description: string) => {
+    const Icon = icon;
+    
+    return (
+      <Card className="shadow-card">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Icon className="h-5 w-5" />
+            {title}
+          </CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {categorySkills.map((skill) => (
+              <div key={skill.name} className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">{skill.name}</span>
+                    <Badge variant="outline" className="text-xs">
+                      {skill.category}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">{skill.level}%</span>
+                    <Badge 
+                      className={`text-xs bg-${getSkillLevelColor(skill.level)} text-white`}
+                    >
+                      {getSkillLevelText(skill.level)}
+                    </Badge>
+                  </div>
+                </div>
+                <Progress 
+                  value={skill.level} 
+                  className={`h-2 [&>div]:bg-${getSkillLevelColor(skill.level)}`}
+                />
+              </div>
+            ))}
+          </div>
+          <Button variant="outline" className="w-full mt-4">
+            <Plus className="h-4 w-4 mr-2" />
+            Add New Skill
+          </Button>
+        </CardContent>
+      </Card>
+    );
   };
 
   return (
@@ -105,64 +162,49 @@ const SkillsMapping = () => {
       </div>
 
       {/* Skills Categories */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Technical Skills */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <Code className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold">Technical Skills</h2>
-          </div>
-          <div className="space-y-2">
-            {skills.technical.map((skill) => (
-              <div key={skill.name} className="text-sm">
-                <span className="font-medium">{skill.name}</span>: {getSkillLevelText(skill.level)} ({skill.level}%)
-              </div>
-            ))}
-          </div>
-          <Button variant="outline" size="sm" className="mt-4">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Technical Skill
-          </Button>
-        </div>
+      <Tabs defaultValue="technical" className="w-full">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="technical" className="flex items-center gap-2">
+            <Code className="h-4 w-4" />
+            Technical
+          </TabsTrigger>
+          <TabsTrigger value="soft" className="flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            Soft Skills
+          </TabsTrigger>
+          <TabsTrigger value="domain" className="flex items-center gap-2">
+            <Briefcase className="h-4 w-4" />
+            Domain Specific
+          </TabsTrigger>
+        </TabsList>
 
-        {/* Soft Skills */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <Users className="h-5 w-5 text-accent" />
-            <h2 className="text-xl font-semibold">Soft Skills</h2>
-          </div>
-          <div className="space-y-2">
-            {skills.soft.map((skill) => (
-              <div key={skill.name} className="text-sm">
-                <span className="font-medium">{skill.name}</span>: {getSkillLevelText(skill.level)} ({skill.level}%)
-              </div>
-            ))}
-          </div>
-          <Button variant="outline" size="sm" className="mt-4">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Soft Skill
-          </Button>
-        </div>
+        <TabsContent value="technical" className="mt-6">
+          {renderSkillCategory(
+            skills.technical,
+            Code,
+            "Technical Skills",
+            "Programming languages, frameworks, and technical tools"
+          )}
+        </TabsContent>
 
-        {/* Domain Skills */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <Briefcase className="h-5 w-5 text-warning" />
-            <h2 className="text-xl font-semibold">Domain Skills</h2>
-          </div>
-          <div className="space-y-2">
-            {skills.domain.map((skill) => (
-              <div key={skill.name} className="text-sm">
-                <span className="font-medium">{skill.name}</span>: {getSkillLevelText(skill.level)} ({skill.level}%)
-              </div>
-            ))}
-          </div>
-          <Button variant="outline" size="sm" className="mt-4">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Domain Skill
-          </Button>
-        </div>
-      </div>
+        <TabsContent value="soft" className="mt-6">
+          {renderSkillCategory(
+            skills.soft,
+            Users,
+            "Soft Skills",
+            "Interpersonal and professional competencies"
+          )}
+        </TabsContent>
+
+        <TabsContent value="domain" className="mt-6">
+          {renderSkillCategory(
+            skills.domain,
+            Briefcase,
+            "Domain Specific Skills",
+            "Industry and field-specific expertise"
+          )}
+        </TabsContent>
+      </Tabs>
 
       {/* Skill Development Recommendations */}
       <Card className="shadow-card">

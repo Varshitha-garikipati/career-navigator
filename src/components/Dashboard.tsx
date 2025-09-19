@@ -8,7 +8,7 @@ import {
   BarChart3,
   GraduationCap,
   Briefcase,
-  Settings as SettingsIcon,
+  Settings,
   Menu
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,12 +19,10 @@ import ProfileSetup from "./ProfileSetup";
 import SkillsMapping from "./SkillsMapping";
 import CareerRecommendations from "./CareerRecommendations";
 import LearningRoadmap from "./LearningRoadmap";
-import Settings from "./Settings";
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const navigationItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3 },
@@ -45,8 +43,6 @@ const Dashboard = () => {
         return <CareerRecommendations />;
       case "roadmap":
         return <LearningRoadmap />;
-      case "achievements":
-        return <AchievementsSection />;
       default:
         return <DashboardHome />;
     }
@@ -72,12 +68,8 @@ const Dashboard = () => {
             <h1 className="text-xl font-semibold">Career Advisor</h1>
           </div>
           <div className="ml-auto">
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={() => setSettingsOpen(!settingsOpen)}
-            >
-              <SettingsIcon className="h-4 w-4 mr-2" />
+            <Button variant="outline" size="sm">
+              <Settings className="h-4 w-4 mr-2" />
               Settings
             </Button>
           </div>
@@ -115,29 +107,6 @@ const Dashboard = () => {
         <main className="flex-1 p-6">
           {renderContent()}
         </main>
-
-        {/* Settings Panel */}
-        <div 
-          className={`${
-            settingsOpen ? "w-80" : "w-0"
-          } transition-all duration-300 border-l bg-card h-[calc(100vh-4rem)] sticky top-16 overflow-hidden`}
-        >
-          {settingsOpen && (
-            <div className="p-4 h-full overflow-y-auto">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold">Settings</h2>
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => setSettingsOpen(false)}
-                >
-                  ×
-                </Button>
-              </div>
-              <Settings />
-            </div>
-          )}
-        </div>
       </div>
     </div>
   );
@@ -270,65 +239,6 @@ const DashboardHome = () => {
               <div>
                 <h4 className="font-medium text-sm">AWS Certification Prep</h4>
                 <p className="text-xs text-muted-foreground">Starting next month</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-};
-
-const AchievementsSection = () => {
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="text-center">
-        <h1 className="text-3xl font-bold mb-2">Achievements</h1>
-        <p className="text-muted-foreground">
-          Track your progress and celebrate your milestones
-        </p>
-      </div>
-
-      {/* Achievement Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card className="shadow-card">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-                <Award className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold">Profile Complete</h3>
-                <p className="text-sm text-muted-foreground">Completed full profile setup</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-card">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-success/10 flex items-center justify-center">
-                <Target className="h-6 w-6 text-success" />
-              </div>
-              <div>
-                <h3 className="font-semibold">Skills Mapped</h3>
-                <p className="text-sm text-muted-foreground">Mapped 15+ skills successfully</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-card">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center">
-                <BookOpen className="h-6 w-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-semibold">Learning Streak</h3>
-                <p className="text-sm text-muted-foreground">7 days of continuous learning</p>
               </div>
             </div>
           </CardContent>
