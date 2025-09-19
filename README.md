@@ -106,7 +106,7 @@ npm install
 npm run dev
 
 4️⃣ Open in Browser
-http://localhost:5173
+https://career-navigator-ai-03.vercel.app/
 
 🌟 Why Career Navigator AI?
 
