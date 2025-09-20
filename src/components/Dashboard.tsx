@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { 
   User, 
   Target, 
@@ -68,10 +69,12 @@ const Dashboard = () => {
             <h1 className="text-xl font-semibold">Career Advisor</h1>
           </div>
           <div className="ml-auto">
-            <Button variant="outline" size="sm">
-              <Settings className="h-4 w-4 mr-2" />
-              Settings
-            </Button>
+            <Link to="/settings">
+              <Button variant="outline" size="sm">
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
+              </Button>
+            </Link>
           </div>
         </div>
       </header>
@@ -123,11 +126,11 @@ const DashboardHome = () => {
             Discover your potential, map your skills, and build the career of your dreams.
           </p>
           <div className="flex gap-4">
-            <Button variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-white/30">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary-hover">
               <User className="h-4 w-4 mr-2" />
               Complete Profile
             </Button>
-            <Button variant="outline" className="border-white/30 text-white hover:bg-white/10">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary-hover">
               <Target className="h-4 w-4 mr-2" />
               Assess Skills
             </Button>
